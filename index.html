@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Trợ lý điểm danh</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202c29;
+      --muted: #77827d;
+      --line: #e8ebe4;
+      --paper: #fff;
+      --canvas: #f6f7f2;
+      --green: #355f4b;
+      --green-dark: #284a39;
+      --green-soft: #e9f1e9;
+      --lime: #d7ed9f;
+      --orange: #e7a36f;
+      --shadow: 0 14px 40px rgb(34 55 42 / 5%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 56px 56px; }
+    .topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8ebe5; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: -.035em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; color: var(--green); background: var(--lime); }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .nav { display: flex; align-items: center; gap: 8px; height: 100%; }
+    .nav-link { position: relative; height: 100%; padding: 0 17px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .nav-link:hover, .nav-link.active { color: var(--green); }
+    .nav-link.active::after { position: absolute; right: 16px; bottom: -1px; left: 16px; height: 2px; background: var(--green); content: ""; }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #dfe7d9; border-radius: 50%; background: #e9efdf; color: var(--green); font-size: 12px; font-weight: 750; }
+    .profile-name { max-width: 110px; overflow: hidden; color: #53605a; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    main { padding-top: 40px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .intro-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(29px, 4vw, 40px); font-weight: 650; letter-spacing: -.055em; line-height: 1.15; }
+    .subheading { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .date-pill { display: flex; align-items: center; gap: 9px; margin-bottom: 3px; padding: 10px 13px; border: 1px solid #e7eae3; border-radius: 12px; background: #fff; color: #53605a; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .date-pill svg { width: 16px; height: 16px; color: var(--green); }
+    .schedule-card, .settings-card { overflow: hidden; border: 1px solid #e9ebe5; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+    .card-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 24px; border-bottom: 1px solid var(--line); }
+    .card-heading h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.015em; }
+    .card-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .saved-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    .saved-label svg { width: 14px; height: 14px; color: var(--green); }
+    .table-area { padding: 20px 24px 24px; }
+    .table-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .table-note { color: var(--muted); font-size: 11px; }
+    .tool-group { display: flex; gap: 7px; }
+    .tool-button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e8ebe4; border-radius: 9px; background: #fff; color: #53605a; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+    .tool-button:hover { border-color: #bdcdbd; background: #f7faf6; }
+    .tool-button svg { width: 14px; height: 14px; }
+    .table-scroll { overflow-x: auto; padding-bottom: 3px; }
+    table { width: 100%; min-width: 650px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+    th, td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    tr > :first-child { border-left: 1px solid var(--line); }
+    thead tr:first-child th { border-top: 1px solid var(--line); }
+    thead th { height: 44px; background: #f8f9f6; color: #65716b; font-size: 10px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+    thead th:first-child { width: 86px; border-top-left-radius: 10px; }
+    thead th:last-child { border-top-right-radius: 10px; }
+    tbody tr:last-child th { border-bottom-left-radius: 10px; }
+    tbody tr:last-child td:last-child { border-bottom-right-radius: 10px; }
+    tbody th { background: #fafbf9; color: #7a8580; font-size: 10px; font-weight: 600; }
+    td { height: 66px; padding: 5px; background: #fff; }
+    .cell-input { width: 100%; height: 100%; min-height: 48px; padding: 8px; border: 1px solid transparent; border-radius: 7px; outline: none; background: transparent; color: var(--ink); font-size: 12px; text-align: center; transition: border-color .15s, background .15s; }
+    .cell-input::placeholder { color: #c1c8c0; font-size: 11px; }
+    .cell-input:hover { background: #fafbf8; }
+    .cell-input:focus { border-color: #a7bba8; background: #fbfdf8; }
+    .primary-button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, transform .15s; }
+    .primary-button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .primary-button svg { width: 15px; height: 15px; }
+    .table-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 18px; }
+    .tip { display: flex; align-items: center; gap: 8px; color: #7a8580; font-size: 11px; }
+    .tip svg { width: 16px; height: 16px; color: var(--orange); flex: 0 0 auto; }
+    .packing-intro { margin-bottom: 23px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 650; cursor: pointer; }
+    .back-link svg { width: 15px; height: 15px; }
+    .packing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .subject-card { padding: 19px; border: 1px solid #e9ebe5; border-radius: 15px; background: #fff; box-shadow: var(--shadow); }
+    .subject-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .subject-title { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .subject-icon { width: 30px; height: 30px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 10px; background: var(--green-soft); color: var(--green); }
+    .subject-icon svg { width: 15px; height: 15px; }
+    .subject-title h2 { overflow: hidden; margin: 0; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .item-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .checklist { display: grid; gap: 7px; margin: 0 0 13px; padding: 0; list-style: none; }
+    .check-item { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 5px 8px; border-radius: 8px; background: #f8f9f6; color: #47544d; font-size: 12px; }
+    .check-item input { width: 14px; height: 14px; accent-color: var(--green); cursor: pointer; }
+    .check-item.done span { color: #9aa39c; text-decoration: line-through; }
+    .empty-items { margin: 0 0 13px; color: #9aa39c; font-size: 11px; }
+    .add-item-form { display: flex; gap: 7px; }
+    .add-item-form input { width: 100%; min-width: 0; height: 35px; padding: 0 10px; border: 1px solid #e8ebe4; border-radius: 8px; outline: none; font-size: 11px; }
+    .add-item-form input:focus { border-color: #a7bba8; }
+    .add-item-form button { width: 35px; height: 35px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #e8ebe4; border-radius: 8px; background: #fff; color: var(--green); cursor: pointer; }
+    .add-item-form button:hover { background: var(--green-soft); }
+    .add-item-form button svg { width: 16px; height: 16px; }
+    .settings-card { max-width: 620px; padding: 25px; }
+    .settings-card h2 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .settings-card > p { margin: 7px 0 23px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .form-field { display: grid; gap: 8px; margin-bottom: 19px; }
+    .form-field label { color: #53605a; font-size: 11px; font-weight: 650; }
+    .form-field input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #e5e9e1; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 12px; }
+    .form-field input:focus { border-color: #a7bba8; }
+    .settings-submit { margin-top: 3px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 3; padding: 12px 16px; transform: translateY(12px); border-radius: 10px; background: #293d32; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.visible { transform: translateY(0); opacity: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .app-shell { padding: 0 22px 36px; }
+      .topbar { height: 72px; }
+      .nav { gap: 0; }
+      .nav-link { padding: 0 10px; font-size: 11px; }
+      .profile-name { display: none; }
+      .intro-row { align-items: flex-start; }
+      .date-pill { padding: 8px 9px; font-size: 10px; }
+      .card-heading, .table-area { padding-right: 16px; padding-left: 16px; }
+      .packing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .app-shell { padding-right: 15px; padding-left: 15px; }
+      .brand { gap: 8px; font-size: 12px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .avatar { width: 31px; height: 31px; }
+      .nav-link { padding: 0 7px; font-size: 10px; }
+      .intro-row { display: block; }
+      .date-pill { width: fit-content; margin-top: 16px; }
+      .table-tools, .table-footer { align-items: flex-start; }
+      .table-tools { flex-direction: column; }
+      .tool-button { font-size: 10px; }
+      .table-footer { flex-direction: column; }
+      .table-footer .primary-button { width: 100%; }
+      .saved-label { font-size: 10px; }
+      .toast { right: 15px; bottom: 15px; left: 15px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trợ lý điểm danh, về thời gian biểu">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v3l-5 9.5A3 3 0 0 0 6.6 20h10.8a3 3 0 0 0 2.6-4.5L15 6V3"/><path d="M8 13h8M9 9h6"/></svg>
+        </span>
+        <span>Trợ lý điểm danh</span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-link active" type="button" data-page="schedule">Thời gian biểu</button>
+        <button class="nav-link" type="button" data-page="settings">Account setting</button>
+      </nav>
+      <div class="profile" aria-label="Tài khoản">
+        <span class="avatar" id="avatar">B</span>
+        <span class="profile-name" id="profile-name">Bạn học</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="schedule-page">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Chuẩn bị cho ngày mới</p>
+            <h1>Ngày mai bạn học gì?</h1>
+            <p class="subheading">Điền thời khóa biểu để biết mình cần chuẩn bị những gì nhé.</p>
+          </div>
+          <div class="date-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <span id="tomorrow-date"></span>
+          </div>
+        </div>
+
+        <section class="schedule-card" aria-labelledby="schedule-heading">
+          <div class="card-heading">
+            <div>
+              <h2 id="schedule-heading">Thời gian biểu của bạn</h2>
+              <p>Mỗi ô tương ứng với một môn học trong ngày.</p>
+            </div>
+            <span class="saved-label" id="saved-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Được lưu tự động
+            </span>
+          </div>
+          <div class="table-area">
+            <div class="table-tools">
+              <span class="table-note">Bấm vào ô trống để nhập tên môn học.</span>
+              <div class="tool-group">
+                <button class="tool-button" type="button" id="add-column" aria-label="Thêm cột, tức thêm ngày học">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  Thêm ngày
+                </button>
+                <button class="tool-button" type="button" id="remove-column" aria-label="Bớt một ngày học">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                  Bớt ngày
+                </button>
+                <button class="tool-button" type="button" id="add-row" aria-label="Thêm hàng, tức thêm tiết học">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  Thêm tiết
+                </button>
+                <button class="tool-button" type="button" id="remove-row" aria-label="Bớt một tiết học">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                  Bớt tiết
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table aria-label="Thời gian biểu">
+                <thead id="schedule-head"></thead>
+                <tbody id="schedule-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span class="tip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M8.2 14.5A7 7 0 1 1 15.8 14.5c-1 .8-1.3 1.4-1.3 2.5h-5c0-1.1-.3-1.7-1.3-2.5Z"/></svg>
+                Bạn có thể thêm hoặc bớt ngày học và tiết học tùy ý.
+              </span>
+              <button class="primary-button" id="save-schedule" type="button">
+                Lưu thời gian biểu
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="packing-page">
+        <div class="packing-intro">
+          <button class="back-link" type="button" id="back-to-schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+            Quay lại thời gian biểu
+          </button>
+          <p class="eyebrow">Danh sách chuẩn bị</p>
+          <h1>Ngày mai cần mang gì?</h1>
+          <p class="subheading">Thêm đồ dùng cho từng môn và tích vào khi đã chuẩn bị xong.</p>
+        </div>
+        <div class="packing-grid" id="packing-grid"></div>
+      </section>
+
+      <section class="page" id="settings-page">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Cá nhân hóa</p>
+            <h1>Account setting</h1>
+            <p class="subheading">Thiết lập tên hiển thị và giờ bạn muốn được nhắc chuẩn bị.</p>
+          </div>
+        </div>
+        <form class="settings-card" id="settings-form">
+          <h2>Cài đặt tài khoản</h2>
+          <p>Thông tin được lưu trên thiết bị này và chỉ dùng cho trải nghiệm của bạn.</p>
+          <div class="form-field">
+            <label for="display-name">Tên hiển thị</label>
+            <input id="display-name" name="display-name" type="text" maxlength="32" placeholder="Ví dụ: Minh Anh">
+          </div>
+          <div class="form-field">
+            <label for="reminder-time">Giờ nhắc chuẩn bị</label>
+            <input id="reminder-time" name="reminder-time" type="time" value="20:00">
+          </div>
+          <button class="primary-button settings-submit" type="submit">Lưu cài đặt</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "tro-ly-diem-danh-v1";
+      const weekdays = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu"];
+      const defaultState = {
+        days: [...weekdays],
+        lessons: Array.from({ length: 5 }, (_, index) => ({
+          label: `Tiết ${index + 1}`,
+          subjects: Array(weekdays.length).fill("")
+        })),
+        items: {},
+        settings: { name: "", reminderTime: "20:00" }
+      };
+      let state = loadState();
+      let toastTimer;
+
+      function loadState() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (!stored || !Array.isArray(stored.days) || !Array.isArray(stored.lessons)) return defaultState;
+          const days = stored.days.filter(day => typeof day === "string");
+          const lessons = stored.lessons.map((lesson, index) => ({
+            label: typeof lesson.label === "string" ? lesson.label : `Tiết ${index + 1}`,
+            subjects: Array.from({ length: days.length }, (_, dayIndex) =>
+              typeof lesson.subjects?.[dayIndex] === "string" ? lesson.subjects[dayIndex] : "")
+          }));
+          return {
+            days: days.length ? days : [...weekdays],
+            lessons: lessons.length ? lessons : defaultState.lessons,
+            items: stored.items && typeof stored.items === "object" ? stored.items : {},
+            settings: {
+              name: typeof stored.settings?.name === "string" ? stored.settings.name : "",
+              reminderTime: typeof stored.settings?.reminderTime === "string" ? stored.settings.reminderTime : "20:00"
+            }
+          };
+        } catch (error) {
+          console.error("Không thể đọc dữ liệu đã lưu:", error);
+          return defaultState;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.getElementById("saved-label").lastChild.textContent = " Được lưu tự động";
+        } catch (error) {
+          console.error("Không thể lưu dữ liệu:", error);
+          document.getElementById("saved-label").lastChild.textContent = " Chưa lưu được";
+          showToast("Không thể lưu dữ liệu trên thiết bị này.");
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+      }
+
+      function setPage(name) {
+        document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+        document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.page === name));
+        document.getElementById(`${name}-page`).classList.add("active");
+      }
+
+      function renderSchedule() {
+        const head = document.getElementById("schedule-head");
+        const body = document.getElementById("schedule-body");
+        head.replaceChildren();
+        body.replaceChildren();
+        const headerRow = document.createElement("tr");
+        const timeHeader = document.createElement("th");
+        timeHeader.scope = "col";
+        timeHeader.textContent = "Tiết học";
+        headerRow.append(timeHeader);
+        state.days.forEach(day => {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = day;
+          headerRow.append(th);
+        });
+        head.append(headerRow);
+        state.lessons.forEach((lesson, lessonIndex) => {
+          const row = document.createElement("tr");
+          const label = document.createElement("th");
+          label.scope = "row";
+          label.textContent = lesson.label;
+          row.append(label);
+          lesson.subjects.forEach((subject, dayIndex) => {
+            const cell = document.createElement("td");
+            const input = document.createElement("input");
+            input.className = "cell-input";
+            input.type = "text";
+            input.maxLength = 60;
+            input.value = subject;
+            input.placeholder = "Nhập môn học";
+            input.setAttribute("aria-label", `${lesson.label}, ${state.days[dayIndex]}`);
+            input.addEventListener("input", () => {
+              state.lessons[lessonIndex].subjects[dayIndex] = input.value;
+              saveState();
+            });
+            cell.append(input);
+            row.append(cell);
+          });
+          body.append(row);
+        });
+      }
+
+      function getSubjects() {
+        const seen = new Set();
+        return state.lessons.flatMap(lesson => lesson.subjects)
+          .map(subject => subject.trim())
+          .filter(subject => {
+            const key = subject.toLocaleLowerCase("vi");
+            if (!key || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+      }
+
+      function renderPackingList() {
+        const grid = document.getElementById("packing-grid");
+        grid.replaceChildren();
+        getSubjects().forEach((subject, subjectIndex) => {
+          const key = subject.toLocaleLowerCase("vi");
+          const items = Array.isArray(state.items[key]) ? state.items[key] : [];
+          const card = document.createElement("article");
+          card.className = "subject-card";
+          const titleRow = document.createElement("div");
+          titleRow.className = "subject-title-row";
+          const title = document.createElement("div");
+          title.className = "subject-title";
+          title.innerHTML = '<span class="subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21"/></svg></span>';
+          const heading = document.createElement("h2");
+          heading.textContent = subject;
+          title.append(heading);
+          const count = document.createElement("span");
+          count.className = "item-count";
+          count.textContent = `${items.length} món đồ`;
+          titleRow.append(title, count);
+          const list = document.createElement("ul");
+          list.className = "checklist";
+          if (items.length) {
+            items.forEach((item, itemIndex) => {
+              const li = document.createElement("li");
+              const label = document.createElement("label");
+              label.className = `check-item${item.done ? " done" : ""}`;
+              const checkbox = document.createElement("input");
+              checkbox.type = "checkbox";
+              checkbox.checked = Boolean(item.done);
+              checkbox.setAttribute("aria-label", `Đã chuẩn bị: ${item.name}`);
+              checkbox.addEventListener("change", () => {
+                state.items[key][itemIndex].done = checkbox.checked;
+                saveState();
+                renderPackingList();
+              });
+              const text = document.createElement("span");
+              text.textContent = item.name;
+              label.append(checkbox, text);
+              li.append(label);
+              list.append(li);
+            });
+          } else {
+            const empty = document.createElement("p");
+            empty.className = "empty-items";
+            empty.textContent = "Chưa có đồ dùng nào. Thêm món cần mang nhé.";
+            list.append(empty);
+          }
+          const form = document.createElement("form");
+          form.className = "add-item-form";
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 80;
+          input.placeholder = `Thêm đồ dùng cho ${subject}`;
+          input.setAttribute("aria-label", `Thêm đồ dùng cho ${subject}`);
+          const button = document.createElement("button");
+          button.type = "submit";
+          button.setAttribute("aria-label", `Thêm đồ dùng cho ${subject}`);
+          button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+          form.addEventListener("submit", event => {
+            event.preventDefault();
+            const name = input.value.trim();
+            if (!name) {
+              input.focus();
+              return;
+            }
+            if (!Array.isArray(state.items[key])) state.items[key] = [];
+            state.items[key].push({ name, done: false });
+            saveState();
+            renderPackingList();
+            const nextInput = grid.querySelectorAll(".add-item-form input")[subjectIndex];
+            if (nextInput) nextInput.focus();
+          });
+          form.append(input, button);
+          card.append(titleRow, list, form);
+          grid.append(card);
+        });
+      }
+
+      function updateProfile() {
+        const name = state.settings.name.trim() || "Bạn học";
+        document.getElementById("profile-name").textContent = name;
+        document.getElementById("avatar").textContent = Array.from(name)[0].toLocaleUpperCase("vi");
+      }
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById("tomorrow-date").textContent = new Intl.DateTimeFormat("vi-VN", {
+        weekday: "long", day: "numeric", month: "long"
+      }).format(tomorrow);
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => setPage(link.dataset.page));
+      });
+      document.querySelector(".brand").addEventListener("click", event => {
+        event.preventDefault();
+        setPage("schedule");
+      });
+      document.getElementById("add-row").addEventListener("click", () => {
+        state.lessons.push({ label: `Tiết ${state.lessons.length + 1}`, subjects: Array(state.days.length).fill("") });
+        renderSchedule();
+        saveState();
+      });
+      document.getElementById("remove-row").addEventListener("click", () => {
+        if (state.lessons.length <= 1) return showToast("Thời gian biểu cần có ít nhất một tiết.");
+        state.lessons.pop();
+        renderSchedule();
+        saveState();
+      });
+      document.getElementById("add-column").addEventListener("click", () => {
+        const dayNumber = state.days.length + 1;
+        state.days.push(dayNumber <= 7 ? `Thứ ${dayNumber}` : `Ngày ${dayNumber}`);
+        state.lessons.forEach(lesson => lesson.subjects.push(""));
+        renderSchedule();
+        saveState();
+      });
+      document.getElementById("remove-column").addEventListener("click", () => {
+        if (state.days.length <= 1) return showToast("Thời gian biểu cần có ít nhất một ngày.");
+        state.days.pop();
+        state.lessons.forEach(lesson => lesson.subjects.pop());
+        renderSchedule();
+        saveState();
+      });
+      document.getElementById("save-schedule").addEventListener("click", () => {
+        const subjects = getSubjects();
+        if (!subjects.length) {
+          showToast("Hãy điền ít nhất một môn học trước khi lưu.");
+          document.querySelector(".cell-input")?.focus();
+          return;
+        }
+        saveState();
+        renderPackingList();
+        setPage("packing");
+      });
+      document.getElementById("back-to-schedule").addEventListener("click", () => setPage("schedule"));
+      document.getElementById("settings-form").addEventListener("submit", event => {
+        event.preventDefault();
+        state.settings.name = document.getElementById("display-name").value.trim();
+        state.settings.reminderTime = document.getElementById("reminder-time").value || "20:00";
+        saveState();
+        updateProfile();
+        showToast(`Đã lưu cài đặt nhắc nhở lúc ${state.settings.reminderTime}.`);
+      });
+
+      document.getElementById("display-name").value = state.settings.name;
+      document.getElementById("reminder-time").value = state.settings.reminderTime;
+      updateProfile();
+      renderSchedule();
+    })();
+  </script>
+</body>
+</html>
