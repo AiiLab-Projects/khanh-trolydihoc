@@ -51,19 +51,6 @@
     .date-pill { display: flex; align-items: center; gap: 9px; margin-bottom: 3px; padding: 10px 13px; border: 1px solid #e7eae3; border-radius: 12px; background: #fff; color: #53605a; font-size: 12px; font-weight: 600; white-space: nowrap; }
     .date-pill svg { width: 16px; height: 16px; color: var(--green); }
     .schedule-card, .settings-card { overflow: hidden; border: 1px solid #e9ebe5; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
-    .weather-card { margin-bottom: 20px; padding: 21px 24px; border: 1px solid #e9ebe5; border-radius: 18px; background: linear-gradient(120deg, #f3f8ed, #fff 70%); box-shadow: var(--shadow); }
-    .weather-card[hidden] { display: none; }
-    .weather-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .weather-heading h2 { margin: 0; font-size: 14px; font-weight: 700; }
-    .weather-location { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .weather-refresh { padding: 7px 10px; border: 1px solid #e4e9df; border-radius: 9px; background: #fff; color: var(--green); font-size: 11px; font-weight: 650; cursor: pointer; }
-    .weather-refresh:hover { background: var(--green-soft); }
-    .weather-content { display: flex; align-items: center; gap: 18px; margin-top: 17px; }
-    .weather-icon { font-size: 36px; line-height: 1; }
-    .weather-temperature { font-size: 30px; font-weight: 650; letter-spacing: -.05em; }
-    .weather-description { margin-top: 3px; color: #53605a; font-size: 12px; }
-    .weather-details { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-    .weather-detail { padding: 8px 10px; border-radius: 9px; background: rgb(255 255 255 / 75%); color: #53605a; font-size: 11px; }
     .weather-status { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .weather-credit { color: var(--green); font-size: 11px; }
     .weather-location-controls { display: flex; align-items: center; gap: 8px; }
@@ -148,6 +135,37 @@
     .toast { position: fixed; right: 24px; bottom: 24px; z-index: 3; padding: 12px 16px; transform: translateY(12px); border-radius: 10px; background: #293d32; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
     .toast.visible { transform: translateY(0); opacity: 1; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .today-card { padding: 21px 24px; border: 1px solid #e9ebe5; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+    .today-card.wide { grid-column: 1 / -1; }
+    .today-card h2 { margin: 0 0 15px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .today-card h3 { margin: 18px 0 9px; color: #53605a; font-size: 12px; font-weight: 700; }
+    .today-card h3:first-of-type { margin-top: 0; }
+    .info-list { margin: 0; }
+    .info-row { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.5; }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row dt { width: 92px; flex: 0 0 auto; color: var(--muted); }
+    .info-row dd { margin: 0; font-weight: 600; }
+    .lesson-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .lesson-list li { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 11px; border-radius: 8px; background: #f8f9f6; font-size: 12px; font-weight: 600; }
+    .lesson-list .lesson-label { width: 52px; flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 600; }
+    .today-empty { margin: 0; color: #9aa39c; font-size: 12px; line-height: 1.5; }
+    .item-tag { color: var(--muted); font-size: 10px; }
+    .item-tag.pending { color: #b4691f; font-weight: 650; }
+    .skip-line { margin: 16px 0 0; color: #7a8580; font-size: 12px; line-height: 1.5; }
+    .today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+    .today-actions[hidden], .today-location-form[hidden], .today-choice[hidden] { display: none; }
+    .note-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .note-list li { padding: 10px 13px; border-radius: 9px; background: #fff6ec; color: #7a4a22; font-size: 12px; line-height: 1.5; }
+    .note-list li.calm { background: #f8f9f6; color: #77827d; }
+    .missing-data { margin: 12px 0 0; padding: 10px 13px; border-radius: 9px; background: #fff6ec; color: #7a4a22; font-size: 12px; line-height: 1.5; }
+    .missing-data[hidden] { display: none; }
+    .today-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; color: #53605a; font-size: 11px; font-weight: 600; }
+    .tool-button[aria-pressed="true"] { border-color: #a7bba8; background: var(--green-soft); color: var(--green); }
+    .today-location-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .today-location-form input { flex: 1 1 180px; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e5e9e1; border-radius: 9px; outline: none; font-size: 12px; }
+    .today-location-form input:focus { border-color: #a7bba8; }
+    .today-location-form .primary-button { min-height: 38px; padding: 0 12px; font-size: 11px; }
 
     @media (max-width: 760px) {
       .app-shell { padding: 0 22px 36px; }
@@ -157,11 +175,9 @@
       .profile-name { display: none; }
       .intro-row { align-items: flex-start; }
       .date-pill { padding: 8px 9px; font-size: 10px; }
-      .weather-card { padding: 18px 16px; }
-      .weather-content { align-items: flex-start; gap: 12px; }
-      .weather-details { margin-left: 0; }
       .card-heading, .table-area { padding-right: 16px; padding-left: 16px; }
-      .packing-grid { grid-template-columns: 1fr; }
+      .packing-grid, .today-grid { grid-template-columns: 1fr; }
+      .today-card { padding: 18px 16px; }
     }
     @media (max-width: 480px) {
       .app-shell { padding-right: 15px; padding-left: 15px; }
@@ -184,14 +200,15 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Trợ lý điểm danh, về thời gian biểu">
+      <a class="brand" href="#" aria-label="Trợ lý điểm danh, về trang Hôm nay">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v3l-5 9.5A3 3 0 0 0 6.6 20h10.8a3 3 0 0 0 2.6-4.5L15 6V3"/><path d="M8 13h8M9 9h6"/></svg>
         </span>
         <span>Trợ lý điểm danh</span>
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
-        <button class="nav-link active" type="button" data-page="schedule">Thời gian biểu</button>
+        <button class="nav-link active" type="button" data-page="today">Hôm nay</button>
+        <button class="nav-link" type="button" data-page="schedule">Thời gian biểu</button>
         <button class="nav-link" type="button" data-page="settings">Account setting</button>
       </nav>
       <div class="profile" aria-label="Tài khoản">
@@ -201,7 +218,65 @@
     </header>
 
     <main>
-      <section class="page active" id="schedule-page">
+      <section class="page active" id="today-page">
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">Sẵn sàng đến lớp</p>
+            <h1>Hôm nay bạn cần mang gì?</h1>
+            <p class="subheading">Tích vào từng món khi đã bỏ vào cặp.</p>
+          </div>
+          <button class="tool-button" id="today-refresh" type="button">Cập nhật thời tiết</button>
+        </div>
+        <div class="today-grid">
+          <section class="today-card" aria-labelledby="today-info-heading">
+            <h2 id="today-info-heading">🌤️ Thông tin hôm nay</h2>
+            <dl class="info-list" id="today-info"></dl>
+            <p class="weather-status" id="today-weather-status" role="status" aria-live="polite"></p>
+            <p class="missing-data" id="today-missing" hidden></p>
+            <form class="today-location-form" id="today-date-form" hidden>
+              <label class="sr-only" for="today-date">Ngày hiện tại</label>
+              <input id="today-date" type="date" required>
+              <button class="primary-button" type="submit">Dùng ngày này</button>
+            </form>
+            <form class="today-location-form" id="today-setup-form" hidden>
+              <label class="sr-only" for="today-area">Tỉnh/thành phố bạn đang sinh sống</label>
+              <input id="today-area" type="text" maxlength="100" placeholder="Bạn ở tỉnh/thành phố nào? Ví dụ: Đà Nẵng">
+              <button class="primary-button" type="submit">Xem thời tiết</button>
+              <button class="tool-button" id="today-locate" type="button">Dùng vị trí hiện tại</button>
+            </form>
+            <div class="today-choice" id="today-manual" hidden>
+              <span>Hoặc cho tôi biết thời tiết hôm nay:</span>
+              <button class="tool-button" type="button" data-weather="rain">🌧️ Có mưa</button>
+              <button class="tool-button" type="button" data-weather="dry">☀️ Không mưa</button>
+              <button class="tool-button" type="button" data-weather="hot">🥵 Nắng nóng</button>
+            </div>
+          </section>
+          <section class="today-card" aria-labelledby="today-lessons-heading">
+            <h2 id="today-lessons-heading">📚 Thời khóa biểu hôm nay</h2>
+            <ol class="lesson-list" id="today-lessons"></ol>
+          </section>
+          <section class="today-card wide" aria-labelledby="today-items-heading">
+            <h2 id="today-items-heading">🎒 Danh sách đồ cần mang</h2>
+            <div id="today-items"></div>
+            <p class="skip-line" id="today-skip" hidden></p>
+            <div class="today-actions">
+              <button class="tool-button" id="today-edit-items" type="button">Chỉnh đồ dùng theo môn</button>
+            </div>
+          </section>
+          <section class="today-card wide" aria-labelledby="today-notes-heading">
+            <h2 id="today-notes-heading">⚠️ Lưu ý quan trọng</h2>
+            <ul class="note-list" id="today-notes"></ul>
+            <div class="today-choice" id="today-pe-question" hidden>
+              <span>Hôm nay mưa, tiết thể dục thế nào?</span>
+              <button class="tool-button" type="button" data-pe="indoor">Học trong nhà (vẫn mang đồ)</button>
+              <button class="tool-button" type="button" data-pe="none">Không học thể dục (không mang)</button>
+            </div>
+          </section>
+        </div>
+        <a class="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dữ liệu thời tiết: Open-Meteo</a>
+      </section>
+
+      <section class="page" id="schedule-page">
         <div class="intro-row">
           <div>
             <p class="eyebrow">Chuẩn bị cho ngày mới</p>
@@ -213,28 +288,6 @@
             <span id="tomorrow-date"></span>
           </div>
         </div>
-
-        <section class="weather-card" id="weather-card" aria-labelledby="weather-heading" hidden>
-          <div class="weather-heading">
-            <div>
-              <h2 id="weather-heading">Thời tiết sáng nay</h2>
-              <p class="weather-location" id="weather-location">Đang xác định khu vực...</p>
-            </div>
-            <button class="weather-refresh" id="weather-refresh" type="button">Cập nhật</button>
-          </div>
-          <div id="weather-result" hidden>
-            <div class="weather-content">
-              <span class="weather-icon" id="weather-icon" aria-hidden="true"></span>
-              <div>
-                <div class="weather-temperature" id="weather-temperature"></div>
-                <div class="weather-description" id="weather-description"></div>
-              </div>
-              <div class="weather-details" id="weather-details"></div>
-            </div>
-          </div>
-          <p class="weather-status" id="weather-status" role="status" aria-live="polite"></p>
-          <a class="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dữ liệu thời tiết: Open-Meteo</a>
-        </section>
 
         <section class="schedule-card" aria-labelledby="schedule-heading">
           <div class="card-heading">
@@ -330,6 +383,7 @@
             </div>
             <p class="weather-status" id="location-status" role="status" aria-live="polite">Nhập tên thành phố hoặc cho phép dùng vị trí thiết bị.</p>
           </div>
+
           <section class="subject-manager" aria-labelledby="subject-manager-heading">
             <h3 id="subject-manager-heading">Danh sách môn học</h3>
             <p>Môn mới sẽ xuất hiện trong gợi ý thời khóa biểu và danh sách chuẩn bị, kể cả khi chưa xếp tiết.</p>
@@ -359,6 +413,7 @@
         })),
         subjects: [],
         items: {},
+        daily: { date: "", checked: {}, manualWeather: null, peIndoor: null },
         settings: { name: "", reminderTime: "20:00" }
       };
       let state = loadState();
@@ -379,6 +434,12 @@
             lessons: lessons.length ? lessons : defaultState.lessons,
             subjects: getUniqueSubjects(Array.isArray(stored.subjects) ? stored.subjects : []),
             items: stored.items && typeof stored.items === "object" ? stored.items : {},
+            daily: {
+              date: typeof stored.daily?.date === "string" ? stored.daily.date : "",
+              checked: stored.daily?.checked && typeof stored.daily.checked === "object" ? stored.daily.checked : {},
+              manualWeather: ["rain", "dry", "hot"].includes(stored.daily?.manualWeather) ? stored.daily.manualWeather : null,
+              peIndoor: typeof stored.daily?.peIndoor === "boolean" ? stored.daily.peIndoor : null
+            },
             settings: {
               name: typeof stored.settings?.name === "string" ? stored.settings.name : "",
               reminderTime: typeof stored.settings?.reminderTime === "string" ? stored.settings.reminderTime : "20:00",
@@ -428,19 +489,83 @@
           });
       }
 
-      function isMorning() {
-        const hour = new Date().getHours();
-        return hour >= 5 && hour < 12;
+      const VN_TZ = "Asia/Ho_Chi_Minh";
+      const WEEKDAY_NAMES = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      const SCHOOL_START_HOUR = 5;
+      const SCHOOL_END_HOUR = 18;
+      const HOT_TEMPERATURE = 35;
+      const RAIN_PROBABILITY_THRESHOLD = 50;
+      const RAIN_AMOUNT_THRESHOLD = 0.1;
+      let weatherState = { status: "loading" };
+      let weatherRequest = 0;
+      let renderedDate = "";
+      let clockOverride = null;
+
+      function pad(number) {
+        return String(number).padStart(2, "0");
+      }
+
+      function clockFrom(year, month, day, time) {
+        return {
+          iso: `${year}-${pad(month)}-${pad(day)}`,
+          display: `${pad(day)}/${pad(month)}/${year}`,
+          weekday: new Date(Date.UTC(year, month - 1, day)).getUTCDay(),
+          time
+        };
+      }
+
+      function readClock() {
+        try {
+          const now = new Date();
+          if (Number.isNaN(now.getTime())) return null;
+          const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+            timeZone: VN_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+          }).formatToParts(now).map(part => [part.type, part.value]));
+          const [year, month, day] = [Number(parts.year), Number(parts.month), Number(parts.day)];
+          if (![year, month, day].every(Number.isInteger) || year < 2000) return null;
+          return clockFrom(year, month, day, `${parts.hour}:${parts.minute}`);
+        } catch (error) {
+          console.error("Không đọc được ngày giờ hệ thống:", error);
+          return null;
+        }
+      }
+
+      function getClock() {
+        return readClock() || clockOverride;
+      }
+
+      function normalizeText(text) {
+        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").trim();
+      }
+
+      function dayLabelToWeekday(label) {
+        const text = normalizeText(label);
+        if (/^(chu\s*nhat|cn)$/.test(text)) return 0;
+        const match = text.match(/^thu\s+(\S+)$/);
+        if (!match) return null;
+        const named = { hai: 1, ba: 2, tu: 3, nam: 4, sau: 5, bay: 6 };
+        if (match[1] in named) return named[match[1]];
+        const number = Number(match[1]);
+        return Number.isInteger(number) && number >= 2 && number <= 7 ? number - 1 : null;
+      }
+
+      function isPhysicalEducation(subject) {
+        return /(^|\s)(the duc|giao duc the chat|gdtc|pe)(\s|$)/.test(normalizeText(subject));
       }
 
       async function geocodeLocation(query) {
-        const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
-        url.search = new URLSearchParams({ name: query, count: "1", language: "vi", format: "json" });
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`Lỗi dịch vụ tìm khu vực (${response.status}).`);
-        const data = await response.json();
-        const place = data.results?.[0];
-        if (!place) throw new Error("Không tìm thấy khu vực này. Hãy thử nhập tên thành phố khác.");
+        const search = async countryCode => {
+          const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+          const params = { name: query, count: "1", language: "vi", format: "json" };
+          if (countryCode) params.countryCode = countryCode;
+          url.search = new URLSearchParams(params);
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`Lỗi dịch vụ tìm khu vực (${response.status}).`);
+          return (await response.json()).results?.[0];
+        };
+        const place = await search("VN") || await search("");
+        if (!place) throw new Error("Không tìm thấy khu vực này. Hãy thử nhập tên tỉnh/thành phố khác.");
         const label = [place.name, place.admin1, place.country].filter((part, index, parts) =>
           part && parts.indexOf(part) === index).join(", ");
         return { latitude: place.latitude, longitude: place.longitude, label };
@@ -458,70 +583,372 @@
         return ["Chưa có mô tả", "🌡️"];
       }
 
-      function setWeatherStatus(message, loading) {
-        document.getElementById("weather-status").textContent = message;
-        document.getElementById("weather-result").hidden = Boolean(loading);
+      function rainLevel(mmPerHour) {
+        if (mmPerHour >= 7.6) return "mưa to";
+        if (mmPerHour >= 2.5) return "mưa vừa";
+        if (mmPerHour > 0) return "mưa nhỏ";
+        return "chưa rõ lượng mưa";
       }
 
-      async function loadWeather() {
-        const card = document.getElementById("weather-card");
-        card.hidden = !isMorning();
-        if (card.hidden) return;
+      function formatRanges(hours) {
+        const ranges = [];
+        hours.forEach(hour => {
+          const last = ranges[ranges.length - 1];
+          if (last && last.end === hour) last.end = hour + 1;
+          else ranges.push({ start: hour, end: hour + 1 });
+        });
+        return ranges.map(range => `${pad(range.start)}:00–${pad(range.end)}:00`).join(", ");
+      }
 
+      const isNumber = value => typeof value === "number" && Number.isFinite(value);
+
+      async function fetchForecast(location, isoDate) {
+        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        url.search = new URLSearchParams({
+          latitude: String(location.latitude),
+          longitude: String(location.longitude),
+          current: "temperature_2m",
+          daily: "weather_code,temperature_2m_max,temperature_2m_min",
+          hourly: "precipitation_probability,precipitation",
+          start_date: isoDate,
+          end_date: isoDate,
+          timezone: VN_TZ
+        });
+        let response;
+        try {
+          response = await fetch(url);
+        } catch (error) {
+          throw new Error("Không kết nối được tới Open-Meteo. Hãy kiểm tra mạng rồi thử lại.");
+        }
+        if (!response.ok) throw new Error(`Lỗi dịch vụ thời tiết (${response.status}).`);
+        const data = await response.json();
+        const daily = data.daily;
+        if (!daily || daily.time?.[0] !== isoDate ||
+          ![daily.weather_code?.[0], daily.temperature_2m_max?.[0], daily.temperature_2m_min?.[0]].every(isNumber) ||
+          !Array.isArray(data.hourly?.time)) {
+          throw new Error("Dữ liệu thời tiết không đầy đủ.");
+        }
+
+        const rainHours = [];
+        let knownHours = 0;
+        let peakPerHour = 0;
+        let peakProbability = 0;
+        let totalAmount = 0;
+        data.hourly.time.forEach((time, index) => {
+          const hour = Number(time.slice(11, 13));
+          if (time.slice(0, 10) !== isoDate || hour < SCHOOL_START_HOUR || hour >= SCHOOL_END_HOUR) return;
+          const probability = data.hourly.precipitation_probability?.[index];
+          const amount = data.hourly.precipitation?.[index];
+          if (!isNumber(probability) && !isNumber(amount)) return;
+          knownHours += 1;
+          if (isNumber(probability)) peakProbability = Math.max(peakProbability, probability);
+          if (isNumber(amount)) totalAmount += amount;
+          if ((isNumber(amount) && amount >= RAIN_AMOUNT_THRESHOLD) ||
+            (isNumber(probability) && probability >= RAIN_PROBABILITY_THRESHOLD)) {
+            rainHours.push(hour);
+            if (isNumber(amount)) peakPerHour = Math.max(peakPerHour, amount);
+          }
+        });
+        if (!knownHours) throw new Error("Dữ liệu khả năng mưa theo giờ không đầy đủ.");
+
+        const [description, icon] = weatherDescription(daily.weather_code[0]);
+        const max = daily.temperature_2m_max[0];
+        return {
+          description,
+          icon,
+          temp: isNumber(data.current?.temperature_2m) ? data.current.temperature_2m : null,
+          min: daily.temperature_2m_min[0],
+          max,
+          hot: max >= HOT_TEMPERATURE,
+          rain: rainHours.length > 0,
+          ranges: formatRanges(rainHours),
+          level: rainLevel(peakPerHour),
+          peakProbability: Math.round(peakProbability),
+          totalAmount: Math.round(totalAmount * 10) / 10
+        };
+      }
+
+      async function loadToday() {
+        const request = ++weatherRequest;
+        const clock = getClock();
         const location = state.settings.weatherLocation;
-        if (!location) {
-          document.getElementById("weather-location").textContent = "Chưa chọn khu vực";
-          setWeatherStatus("Vào Cài đặt để nhập thành phố hoặc dùng vị trí hiện tại của bạn.", true);
+        if (!clock) weatherState = { status: "no-date" };
+        else if (!location) weatherState = { status: "no-location" };
+        else weatherState = { status: "loading" };
+        renderToday();
+        if (weatherState.status !== "loading") return;
+        try {
+          const data = await fetchForecast(location, clock.iso);
+          if (request !== weatherRequest) return;
+          weatherState = { status: "ok", data, label: location.label };
+        } catch (error) {
+          if (request !== weatherRequest) return;
+          console.error("Không thể tải thời tiết:", error);
+          weatherState = { status: "error", message: error.message };
+        }
+        renderToday();
+      }
+
+      function getConditions() {
+        if (weatherState.status === "ok") return { rain: weatherState.data.rain, hot: weatherState.data.hot, source: "api" };
+        const manual = state.daily.manualWeather;
+        if (manual && weatherState.status === "error") return { rain: manual === "rain", hot: manual === "hot", source: "manual" };
+        return null;
+      }
+
+      function getTodayLessons(weekday) {
+        const columns = state.days.map((day, index) => dayLabelToWeekday(day) === weekday ? index : -1).filter(index => index >= 0);
+        const lessons = state.lessons.flatMap(lesson => columns.map(index => ({
+          label: lesson.label,
+          subject: (lesson.subjects[index] || "").trim()
+        }))).filter(lesson => lesson.subject);
+        const hasTimetable = state.lessons.some(lesson => lesson.subjects.some(subject => subject.trim()));
+        return { columns, lessons, hasTimetable };
+      }
+
+      function createEl(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function buildPlan(subjects, conditions) {
+        const plan = { study: new Map(), special: new Map(), weather: [], skipped: [], missing: [], hasPE: false, pePlan: "bring" };
+        const addItem = (group, name, subject, pending) => {
+          const key = name.toLocaleLowerCase("vi");
+          const entry = plan[group].get(key) || { id: `${group}:${key}`, text: name, subjects: [], pending: false };
+          if (!entry.subjects.includes(subject)) entry.subjects.push(subject);
+          entry.pending = entry.pending || pending;
+          plan[group].set(key, entry);
+        };
+
+        if (!conditions) plan.pePlan = "pending";
+        else if (conditions.rain) plan.pePlan = state.daily.peIndoor === true ? "bring" : state.daily.peIndoor === false ? "skip" : "pending";
+
+        subjects.forEach(subject => {
+          const key = subject.toLocaleLowerCase("vi");
+          const saved = (Array.isArray(state.items[key]) ? state.items[key] : [])
+            .map(item => typeof item?.name === "string" ? item.name.trim() : "")
+            .filter(Boolean);
+          if (isPhysicalEducation(subject)) {
+            plan.hasPE = true;
+            const names = saved.length ? saved : ["Đồ thể dục"];
+            if (plan.pePlan === "skip") plan.skipped.push(...names);
+            else names.forEach(name => addItem("special", name, subject, plan.pePlan === "pending"));
+          } else if (saved.length) {
+            saved.forEach(name => addItem("study", name, subject, false));
+          } else {
+            plan.missing.push(subject);
+          }
+        });
+
+        if (conditions?.rain) plan.weather.push({ id: "weather:rain", text: "Ô hoặc áo mưa" });
+        if (conditions?.hot) {
+          plan.weather.push({ id: "weather:water", text: "Nước uống" });
+          plan.weather.push({ id: "weather:sun", text: "Đồ chống nắng (mũ nón, kem chống nắng...)" });
+        }
+        return plan;
+      }
+
+      function appendItemGroup(container, title, items, emptyText) {
+        container.append(createEl("h3", "", title));
+        if (!items.length) {
+          container.append(createEl("p", "today-empty", emptyText));
           return;
         }
-
-        document.getElementById("weather-location").textContent = location.label;
-        setWeatherStatus("Đang tải dự báo thời tiết...", true);
-        try {
-          const url = new URL("https://api.open-meteo.com/v1/forecast");
-          url.search = new URLSearchParams({
-            latitude: String(location.latitude),
-            longitude: String(location.longitude),
-            current: "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
-            daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-            forecast_days: "1",
-            timezone: "auto"
+        const list = createEl("ul", "checklist");
+        items.forEach(item => {
+          const checked = Boolean(state.daily.checked[item.id]);
+          const label = createEl("label", `check-item${checked ? " done" : ""}`);
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = checked;
+          checkbox.setAttribute("aria-label", `Đã chuẩn bị: ${item.text}`);
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) state.daily.checked[item.id] = true;
+            else delete state.daily.checked[item.id];
+            label.classList.toggle("done", checkbox.checked);
+            saveState();
           });
-          const response = await fetch(url);
-          if (!response.ok) throw new Error(`Lỗi dịch vụ thời tiết (${response.status}).`);
-          const data = await response.json();
-          if (!data.current || !data.daily ||
-            ![data.current.temperature_2m, data.current.apparent_temperature, data.current.weather_code, data.current.wind_speed_10m,
-              data.daily.temperature_2m_max?.[0], data.daily.temperature_2m_min?.[0]]
-              .every(value => typeof value === "number" && Number.isFinite(value))) {
-            throw new Error("Dữ liệu thời tiết không đầy đủ.");
+          label.append(checkbox, createEl("span", "", item.text));
+          if (item.subjects?.length) label.append(createEl("span", "item-tag", `· ${item.subjects.join(", ")}`));
+          if (item.pending) label.append(createEl("span", "item-tag pending", "chờ xác nhận"));
+          const entry = document.createElement("li");
+          entry.append(label);
+          list.append(entry);
+        });
+        container.append(list);
+      }
+
+      function renderTodayInfo(clock, missing) {
+        const info = document.getElementById("today-info");
+        info.replaceChildren();
+        const addRow = (label, value) => {
+          const row = createEl("div", "info-row");
+          row.append(createEl("dt", "", label), createEl("dd", "", value));
+          info.append(row);
+        };
+        const manualLabels = { rain: "Có mưa", dry: "Không mưa", hot: "Nắng nóng" };
+        const unknown = "Chưa có dữ liệu";
+        let weatherText = unknown;
+        let temperatureText = unknown;
+        let rainText = "";
+        let conclusion = "";
+        let statusText = "";
+
+        if (weatherState.status === "ok") {
+          const data = weatherState.data;
+          weatherText = `${data.icon} ${data.description}`;
+          const range = `${Math.round(data.min)}–${Math.round(data.max)}°C`;
+          temperatureText = data.temp === null ? `Dự kiến ${range}` : `${Math.round(data.temp)}°C (dự kiến ${range} trong ngày)`;
+          const hours = `${pad(SCHOOL_START_HOUR)}:00–${pad(SCHOOL_END_HOUR)}:00`;
+          if (data.rain) {
+            rainText = `Có khả năng mưa lúc ${data.ranges} · ${data.level} · xác suất cao nhất ${data.peakProbability}% · tổng ${data.totalAmount} mm`;
+            conclusion = "Nên mang ô hoặc áo mưa.";
+          } else {
+            rainText = `Không có mưa trong khung giờ ${hours} · xác suất cao nhất ${data.peakProbability}% · tổng ${data.totalAmount} mm`;
+            conclusion = data.peakProbability >= 30
+              ? `Chưa cần mang ô, nhưng xác suất mưa lên tới ${data.peakProbability}%. Mang theo nếu bạn muốn chắc ăn.`
+              : "Không cần mang ô hoặc áo mưa.";
           }
-
-          const [description, icon] = weatherDescription(data.current.weather_code);
-          document.getElementById("weather-icon").textContent = icon;
-          document.getElementById("weather-temperature").textContent = `${Math.round(data.current.temperature_2m)}°C`;
-          document.getElementById("weather-description").textContent =
-            `${description} · Cảm giác như ${Math.round(data.current.apparent_temperature)}°C`;
-          const details = document.getElementById("weather-details");
-          details.replaceChildren();
-          [
-            `Cao ${Math.round(data.daily.temperature_2m_max[0])}° · Thấp ${Math.round(data.daily.temperature_2m_min[0])}°`,
-            data.daily.precipitation_probability_max?.[0] == null
-              ? "Chưa có dữ liệu khả năng mưa"
-              : `Khả năng mưa ${data.daily.precipitation_probability_max[0]}%`,
-            `Gió ${Math.round(data.current.wind_speed_10m)} km/h`
-          ].forEach(text => {
-            const detail = document.createElement("span");
-            detail.className = "weather-detail";
-            detail.textContent = text;
-            details.append(detail);
-          });
-          document.getElementById("weather-result").hidden = false;
-          document.getElementById("weather-status").textContent = "Dự báo hôm nay · Cập nhật trực tiếp từ Open-Meteo";
-        } catch (error) {
-          console.error("Không thể tải thời tiết:", error);
-          setWeatherStatus("Không tải được thời tiết. Kiểm tra kết nối mạng rồi thử cập nhật lại.", true);
+          statusText = `Dự báo cho ${weatherState.label} · Open-Meteo`;
+        } else if (weatherState.status === "loading") {
+          weatherText = temperatureText = "Đang tải...";
+          statusText = "Đang tải dự báo từ Open-Meteo...";
+        } else if (weatherState.status === "no-date") {
+          statusText = "Chưa biết ngày hôm nay nên chưa thể lấy dự báo.";
+        } else if (weatherState.status === "no-location") {
+          statusText = "Tôi chưa biết bạn ở đâu. Hãy cho tôi biết bạn đang ở tỉnh/thành phố nào.";
+        } else {
+          statusText = `${weatherState.message} Tôi không đoán thời tiết khi chưa có dữ liệu.`;
+          if (state.daily.manualWeather) {
+            weatherText = `${manualLabels[state.daily.manualWeather]} (bạn xác nhận)`;
+            conclusion = state.daily.manualWeather === "rain" ? "Nên mang ô hoặc áo mưa (theo bạn xác nhận)."
+              : "Không cần mang ô hoặc áo mưa (theo bạn xác nhận).";
+          }
         }
+
+        addRow("Ngày", clock ? clock.display : unknown);
+        addRow("Thứ", clock ? WEEKDAY_NAMES[clock.weekday] : unknown);
+        addRow("Giờ", clock?.time ? `${clock.time} (GMT+7)` : unknown);
+        addRow("Thời tiết", weatherText);
+        addRow("Nhiệt độ", temperatureText);
+        if (rainText) addRow("Mưa", rainText);
+        if (conclusion) addRow("Kết luận", conclusion);
+        document.getElementById("today-weather-status").textContent = statusText;
+
+        const missingLine = document.getElementById("today-missing");
+        missingLine.hidden = !missing.length;
+        missingLine.textContent = missing.length ? `Dữ liệu đang thiếu: ${missing.join("; ")}.` : "";
+
+        document.getElementById("today-date-form").hidden = Boolean(clock);
+        document.getElementById("today-setup-form").hidden = !(clock && !state.settings.weatherLocation);
+        const manual = document.getElementById("today-manual");
+        manual.hidden = weatherState.status !== "error";
+        manual.querySelectorAll("[data-weather]").forEach(button =>
+          button.setAttribute("aria-pressed", String(state.daily.manualWeather === button.dataset.weather)));
+      }
+
+      function renderToday() {
+        // 1-2. Ngày giờ hệ thống (GMT+7) và thứ trong tuần
+        const clock = getClock();
+        renderedDate = clock ? clock.iso : "";
+        if (clock && state.daily.date !== clock.iso) {
+          state.daily = { date: clock.iso, checked: {}, manualWeather: null, peIndoor: null };
+          saveState();
+        }
+
+        // 3. Thời khóa biểu của hôm nay
+        const { columns, lessons, hasTimetable } = clock
+          ? getTodayLessons(clock.weekday)
+          : { columns: [], lessons: [], hasTimetable: state.lessons.some(lesson => lesson.subjects.some(subject => subject.trim())) };
+        const subjects = getUniqueSubjects(lessons.map(lesson => lesson.subject));
+
+        // 4-5. Thời tiết và đối chiếu với thời khóa biểu
+        const conditions = getConditions();
+        const plan = buildPlan(subjects, conditions);
+        const loading = weatherState.status === "loading";
+
+        const missing = [];
+        if (!clock) missing.push("ngày giờ hiện tại");
+        if (clock && !state.settings.weatherLocation) missing.push("vị trí (tỉnh/thành phố)");
+        if (weatherState.status === "error") missing.push("dự báo thời tiết");
+        if (!hasTimetable) missing.push("thời khóa biểu");
+        renderTodayInfo(clock, missing);
+
+        const lessonList = document.getElementById("today-lessons");
+        lessonList.replaceChildren();
+        if (lessons.length) {
+          lessons.forEach(lesson => {
+            const entry = document.createElement("li");
+            entry.append(createEl("span", "lesson-label", lesson.label), createEl("span", "", lesson.subject));
+            lessonList.append(entry);
+          });
+        } else {
+          let message = "Hôm nay không có tiết nào trong thời khóa biểu.";
+          if (!clock) message = "Cần biết ngày hôm nay để chọn đúng thời khóa biểu.";
+          else if (!hasTimetable) message = "Chưa có thời khóa biểu. Vào mục Thời gian biểu để nhập các môn học.";
+          lessonList.append(createEl("li", "today-empty", message));
+        }
+
+        // 6. Danh sách đồ dùng cần mang
+        const items = document.getElementById("today-items");
+        items.replaceChildren();
+        if (lessons.length) {
+          appendItemGroup(items, "Đồ dùng học tập:", [...plan.study.values()], "Chưa có đồ dùng học tập nào được lưu cho các môn hôm nay.");
+          appendItemGroup(items, "Đồ dùng đặc biệt:", [...plan.special.values()], "Hôm nay không có đồ dùng đặc biệt.");
+          appendItemGroup(items, "Đồ dùng theo thời tiết:", plan.weather, conditions ? "Thời tiết hôm nay không cần mang thêm gì."
+            : loading ? "Đang kiểm tra thời tiết..." : "Chưa có dữ liệu thời tiết nên chưa xác định được.");
+        } else {
+          items.append(createEl("p", "today-empty", clock
+            ? "Hôm nay không có tiết học nên chưa có đồ cần chuẩn bị."
+            : "Chưa biết ngày hôm nay nên chưa lập được danh sách."));
+        }
+
+        const skip = document.getElementById("today-skip");
+        skip.hidden = !plan.skipped.length;
+        skip.textContent = plan.skipped.length
+          ? `Không cần mang: ${plan.skipped.join(", ")} (trời mưa và bạn xác nhận không học thể dục).`
+          : "";
+
+        // 7. Lưu ý quan trọng
+        const notes = [];
+        if (!clock) notes.push("Không đọc được ngày giờ của hệ thống. Hãy nhập ngày hiện tại ở mục Thông tin hôm nay.");
+        if (clock && hasTimetable && !columns.length) {
+          notes.push(`Thời khóa biểu chưa có cột nào cho ${WEEKDAY_NAMES[clock.weekday]}.`);
+        }
+        if (lessons.length && !conditions && !loading) {
+          notes.push("Chưa có dữ liệu thời tiết nên chưa biết có cần ô, áo mưa hay đồ thể dục hay không.");
+        }
+        if (conditions?.source === "manual") notes.push("Thời tiết do bạn xác nhận, không phải dữ liệu dự báo.");
+        if (lessons.length && weatherState.status === "ok") {
+          const data = weatherState.data;
+          if (data.rain) notes.push(`Có khả năng mưa lúc ${data.ranges} (${data.level}). Nhớ mang ô hoặc áo mưa.`);
+          else if (data.peakProbability >= 30) notes.push(`Xác suất mưa cao nhất ${data.peakProbability}%, chưa đến mức dự báo mưa. Bạn có thể cân nhắc mang ô.`);
+          if (data.hot) notes.push(`Trời nóng (cao nhất khoảng ${Math.round(data.max)}°C). Nhớ uống đủ nước và che nắng.`);
+        } else if (lessons.length && conditions?.source === "manual" && conditions.hot) {
+          notes.push("Trời nắng nóng. Nhớ uống đủ nước và che nắng.");
+        }
+        if (plan.hasPE && conditions?.rain && plan.pePlan === "pending") {
+          notes.push("Hôm nay có tiết thể dục nhưng trời mưa. Hãy kiểm tra xem trường có cho học thể dục trong nhà không rồi trả lời bên dưới.");
+        } else if (plan.hasPE && !conditions && !loading) {
+          notes.push("Hôm nay có tiết thể dục. Đồ thể dục chưa được xác nhận vì chưa có dữ liệu thời tiết.");
+        }
+        if (plan.missing.length) {
+          notes.push(`Chưa có đồ dùng nào cho môn: ${plan.missing.join(", ")}. Bấm "Chỉnh đồ dùng theo môn" để thêm.`);
+        }
+        const noteList = document.getElementById("today-notes");
+        noteList.replaceChildren();
+        if (notes.length) notes.forEach(note => noteList.append(createEl("li", "", note)));
+        else noteList.append(createEl("li", "calm", "Không có lưu ý đặc biệt hôm nay."));
+
+        const peQuestion = document.getElementById("today-pe-question");
+        peQuestion.hidden = !(plan.hasPE && conditions?.rain);
+        peQuestion.querySelectorAll("[data-pe]").forEach(button => {
+          const answer = button.dataset.pe === "indoor";
+          button.setAttribute("aria-pressed", String(state.daily.peIndoor === answer));
+        });
       }
 
       function setPage(name) {
@@ -751,8 +1178,8 @@
         saveState();
       });
       document.getElementById("add-column").addEventListener("click", () => {
-        const dayNumber = state.days.length + 1;
-        state.days.push(dayNumber <= 7 ? `Thứ ${dayNumber}` : `Ngày ${dayNumber}`);
+        const dayNames = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
+        state.days.push(dayNames[state.days.length] ?? `Ngày ${state.days.length + 1}`);
         state.lessons.forEach(lesson => lesson.subjects.push(""));
         renderSchedule();
         saveState();
@@ -783,74 +1210,137 @@
           addSubject();
         }
       });
+      function locateDevice(setStatus) {
+        if (!navigator.geolocation) {
+          setStatus("Trình duyệt này không hỗ trợ xác định vị trí. Hãy nhập tên thành phố.");
+          return;
+        }
+        setStatus("Đang xin quyền truy cập vị trí...");
+        navigator.geolocation.getCurrentPosition(position => {
+          state.settings.weatherLocation = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            label: "Vị trí hiện tại"
+          };
+          saveState();
+          syncSettingsFields();
+          setStatus("Đã lưu vị trí hiện tại.");
+          loadToday();
+        }, error => {
+          setStatus(error.code === error.PERMISSION_DENIED
+            ? "Bạn chưa cấp quyền vị trí. Hãy nhập tên thành phố để xem thời tiết."
+            : "Không xác định được vị trí. Hãy kiểm tra quyền truy cập hoặc nhập tên thành phố.");
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+      }
+
+      function syncSettingsFields() {
+        const location = state.settings.weatherLocation;
+        document.getElementById("display-name").value = state.settings.name;
+        document.getElementById("reminder-time").value = state.settings.reminderTime;
+        document.getElementById("weather-area").value = location?.label || "";
+        document.getElementById("location-status").textContent = location
+          ? `Đang xem thời tiết tại ${location.label}.`
+          : "Nhập tên thành phố hoặc cho phép dùng vị trí thiết bị.";
+      }
+
       document.getElementById("settings-form").addEventListener("submit", event => {
         event.preventDefault();
         const weatherArea = document.getElementById("weather-area").value.trim();
         const currentLabel = state.settings.weatherLocation?.label || "";
+        const locationStatus = document.getElementById("location-status");
         const saveSettings = location => {
           state.settings.name = document.getElementById("display-name").value.trim();
           state.settings.reminderTime = document.getElementById("reminder-time").value || "20:00";
           state.settings.weatherLocation = location;
-          document.getElementById("weather-area").value = location?.label || "";
           saveState();
           updateProfile();
-          document.getElementById("location-status").textContent = location
-            ? `Đang xem thời tiết tại ${location.label}.`
-            : "Nhập tên thành phố hoặc cho phép dùng vị trí thiết bị.";
+          syncSettingsFields();
           showToast(`Đã lưu cài đặt nhắc nhở lúc ${state.settings.reminderTime}.`);
-          loadWeather();
+          loadToday();
         };
         if (!weatherArea) {
           saveSettings(null);
         } else if (weatherArea === currentLabel) {
           saveSettings(state.settings.weatherLocation);
         } else {
-          document.getElementById("location-status").textContent = "Đang tìm khu vực...";
+          locationStatus.textContent = "Đang tìm khu vực...";
           geocodeLocation(weatherArea).then(saveSettings).catch(error => {
             console.error("Không thể tìm khu vực thời tiết:", error);
-            document.getElementById("location-status").textContent = error.message;
+            locationStatus.textContent = error.message;
           });
         }
       });
       document.getElementById("use-current-location").addEventListener("click", () => {
         const status = document.getElementById("location-status");
-        if (!navigator.geolocation) {
-          status.textContent = "Trình duyệt này không hỗ trợ xác định vị trí. Hãy nhập tên thành phố.";
+        locateDevice(message => { status.textContent = message; });
+      });
+
+      document.getElementById("today-refresh").addEventListener("click", loadToday);
+      document.getElementById("today-edit-items").addEventListener("click", () => {
+        renderPackingList();
+        setPage("packing");
+      });
+      document.getElementById("today-locate").addEventListener("click", () => {
+        const status = document.getElementById("today-weather-status");
+        locateDevice(message => { status.textContent = message; });
+      });
+      document.getElementById("today-setup-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const status = document.getElementById("today-weather-status");
+        const area = document.getElementById("today-area").value.trim();
+        if (!area) {
+          status.textContent = "Hãy cho tôi biết bạn đang ở tỉnh/thành phố nào.";
+          document.getElementById("today-area").focus();
           return;
         }
-        status.textContent = "Đang xin quyền truy cập vị trí...";
-        navigator.geolocation.getCurrentPosition(position => {
-          const location = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            label: "Vị trí hiện tại"
-          };
-          state.settings.weatherLocation = location;
-          document.getElementById("weather-area").value = location.label;
-          saveState();
-          status.textContent = "Đã lưu vị trí. Thời tiết sẽ được cập nhật vào buổi sáng.";
-          loadWeather();
-        }, error => {
-          const message = error.code === error.PERMISSION_DENIED
-            ? "Bạn chưa cấp quyền vị trí. Hãy nhập tên thành phố để xem thời tiết."
-            : "Không xác định được vị trí. Hãy kiểm tra quyền truy cập hoặc nhập tên thành phố.";
-          status.textContent = message;
-        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+        try {
+          status.textContent = "Đang tìm khu vực...";
+          state.settings.weatherLocation = await geocodeLocation(area);
+        } catch (error) {
+          console.error("Không thể tìm khu vực thời tiết:", error);
+          status.textContent = error.message;
+          return;
+        }
+        saveState();
+        syncSettingsFields();
+        document.getElementById("today-area").value = "";
+        loadToday();
       });
-      document.getElementById("weather-refresh").addEventListener("click", loadWeather);
+      document.getElementById("today-date-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const match = document.getElementById("today-date").value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!match) return;
+        clockOverride = clockFrom(Number(match[1]), Number(match[2]), Number(match[3]), null);
+        loadToday();
+      });
+      document.querySelectorAll("#today-manual [data-weather]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.daily.manualWeather = state.daily.manualWeather === button.dataset.weather ? null : button.dataset.weather;
+          saveState();
+          renderToday();
+        });
+      });
+      document.querySelectorAll("#today-pe-question [data-pe]").forEach(button => {
+        button.addEventListener("click", () => {
+          const answer = button.dataset.pe === "indoor";
+          state.daily.peIndoor = state.daily.peIndoor === answer ? null : answer;
+          saveState();
+          renderToday();
+        });
+      });
+      const refreshIfDateChanged = () => {
+        const clock = readClock();
+        if (document.visibilityState === "visible" && clock && clock.iso !== renderedDate) loadToday();
+      };
+      document.addEventListener("visibilitychange", refreshIfDateChanged);
+      setInterval(refreshIfDateChanged, 60000);
 
-      document.getElementById("display-name").value = state.settings.name;
-      document.getElementById("reminder-time").value = state.settings.reminderTime;
-      document.getElementById("weather-area").value = state.settings.weatherLocation?.label || "";
-      if (state.settings.weatherLocation) {
-        document.getElementById("location-status").textContent =
-          `Đang xem thời tiết tại ${state.settings.weatherLocation.label}.`;
-      }
+      syncSettingsFields();
       updateProfile();
       renderSchedule();
       renderSubjectOptions();
       renderSubjectCatalog();
-      loadWeather();
+      loadToday();
     })();
   </script>
 </body>
